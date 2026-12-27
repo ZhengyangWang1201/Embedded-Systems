@@ -1,4 +1,21 @@
 # ЦМПТ · Вариант 2 · NUCLEO-F429ZI
+
+## PWM brightness control
+
+![Manual duty mapping and automatic ramp](response.png)
+
+The 12-bit ADC code $a$ sets the compare register. A 16 MHz clock and 16,000 ticks per period give a **1 kHz** carrier.
+
+$$
+\mathrm{CCR3}=\left\lfloor\frac{16000a+2047}{4095}\right\rfloor,\qquad D=\frac{\mathrm{CCR3}}{16000}
+$$
+
+**Build and test** · The firmware compiled with Arm GCC. The Unicorn test passed interrupt dispatch, ADC inputs 0/2048/4095, contact bounce, power toggling, the four-second ramp and long holds. The chart shows calculated outputs.
+
+[Control logic](Core/Inc/control.h) · [Firmware](Core/Src/main.c) · [Emulator test](tests/irq.py)
+
+Run `make -f Makefile` followed by `python tests/irq.py` with Python Unicorn installed. On Windows use an ASCII-only checkout path.
+
 Регулирование яркости зелёного LD1 с помощью АЦП и ШИМ. Плата MB1137 со штатными перемычками. Питание от USB ST-LINK.
 
 ## Подключение при отключённом питании

@@ -1,5 +1,11 @@
 # Embedded Systems
 
+[**STM32F429ZI PWM controller**](STM32-PWM) · [C source](STM32-PWM/Core/Src/main.c) · [Test](STM32-PWM/tests/irq.py)
+
+A 1 kHz timer drives the LED from a 12-bit ADC or a four-second automatic ramp. The firmware passed the ARM emulator test.
+
+[![Calculated PWM response](STM32-PWM/response.png)](STM32-PWM)
+
 Embedded systems projects and laboratory work focused on microcontroller programming and hardware interfacing.
 
 ## Technical Areas

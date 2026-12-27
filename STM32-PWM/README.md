@@ -4,11 +4,11 @@
 
 ![Manual duty mapping and automatic ramp](response.png)
 
-The 12-bit ADC code $a$ sets the compare register. A 16 MHz clock and 16,000 ticks per period give a **1 kHz** carrier.
+The 12-bit ADC code $`a`$ sets the compare register. A 16 MHz clock and 16,000 ticks per period give a **1 kHz** carrier.
 
-$$
+```math
 \mathrm{CCR3}=\left\lfloor\frac{16000a+2047}{4095}\right\rfloor,\qquad D=\frac{\mathrm{CCR3}}{16000}
-$$
+```
 
 **Build and test** · The firmware compiled with Arm GCC. The Unicorn test passed interrupt dispatch, ADC inputs 0/2048/4095, contact bounce, power toggling, the four-second ramp and long holds. The chart shows calculated outputs.
 

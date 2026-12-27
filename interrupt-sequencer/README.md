@@ -2,6 +2,8 @@
 
 The STM32F429ZI uses EXTI13 for PC13 and polls PF13 because both pins share the interrupt line. A debounced press advances the enabled count. The seventh press clears all six LEDs. The second button changes frequency or moves selection after a two-second hold.
 
+![Enabled LED count and expected transitions at 1 Hz](result.png)
+
 ```mermaid
 flowchart LR
   A[PC13 interrupt] --> B[30 ms debounce] --> C[Enable or reset]

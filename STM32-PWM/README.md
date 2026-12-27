@@ -2,7 +2,9 @@
 
 ## PWM brightness control
 
-![Manual duty mapping and automatic ramp](response.png)
+![Manual duty mapping and automatic ramp](result.png)
+
+The 1 kHz rate refers to individual PWM pulses. The right panel shows the slower four-second brightness cycle.
 
 The 12-bit ADC code $`a`$ sets the compare register. A 16 MHz clock and 16,000 ticks per period give a **1 kHz** carrier.
 
